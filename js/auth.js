@@ -322,16 +322,28 @@ async function handleOrderVerify() {
         return;
     }
 
+    if (!currentUser) {
+        showErr('请先登录后再验证订单号');
+        return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent = '验证中...';
 
+    const withTimeout = (promise, ms = 15000) => Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('请求超时，请检查网络后重试')), ms))
+    ]);
+
     try {
         // 查重
-        const { data: existingOrder, error: checkError } = await supabaseClient
-            .from('GameTogether')
-            .select('email, order_id')
-            .eq('order_id', orderId)
-            .maybeSingle();
+        const { data: existingOrder, error: checkError } = await withTimeout(
+            supabaseClient
+                .from('GameTogether')
+                .select('email, order_id')
+                .eq('order_id', orderId)
+                .maybeSingle()
+        );
 
         if (checkError) throw checkError;
         if (existingOrder) {
@@ -342,14 +354,18 @@ async function handleOrderVerify() {
         }
 
         // 更新会员状态
-        const { error: updateError } = await supabaseClient
-            .from('GameTogether')
-            .update({ is_member: true, order_id: orderId })
-            .eq('id', currentProfile.id);
+        const userId = currentProfile?.id || currentUser.id;
+        const { error: updateError } = await withTimeout(
+            supabaseClient
+                .from('GameTogether')
+                .update({ is_member: true, order_id: orderId })
+                .eq('id', userId)
+        );
 
         if (updateError) throw updateError;
 
-        currentProfile.is_member = true;
+        if (!currentProfile) currentProfile = { id: userId, email: currentUser.email, is_member: true };
+        else currentProfile.is_member = true;
         updateAuthNavUI();
         document.getElementById('payment-step-verify').classList.add('hidden');
         document.getElementById('payment-step-success').classList.remove('hidden');
@@ -359,7 +375,7 @@ async function handleOrderVerify() {
             window.closeModalById('payment-modal');
         }, 2500);
     } catch (err) {
-        showErr('验证失败：' + err.message);
+        showErr('验证失败：' + (err?.message || '网络异常'));
         submitBtn.disabled = false;
         submitBtn.textContent = '提交验证';
     }
@@ -590,15 +606,17 @@ document.addEventListener('DOMContentLoaded', () => {
         openPaymentModal();
     });
 
-    // 初始化 Supabase 会话监听
+    // 初始化 Supabase 会话监听（使用 setTimeout 避免在回调内同步查库导致 SDK 锁死）
     if (supabaseClient) {
         supabaseClient.auth.getSession().then(({ data }) => loadUserSession(data.session));
-        supabaseClient.auth.onAuthStateChange(async (event, session) => {
-            await loadUserSession(session);
-            if (event === 'PASSWORD_RECOVERY') {
-                window.openModalById('password-modal');
-                window.showToast('验证通过，请设置您的新密码', 'info');
-            }
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+            setTimeout(async () => {
+                await loadUserSession(session);
+                if (event === 'PASSWORD_RECOVERY') {
+                    window.openModalById('password-modal');
+                    window.showToast('验证通过，请设置您的新密码', 'info');
+                }
+            }, 0);
         });
     }
 });
