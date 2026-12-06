@@ -19,7 +19,7 @@
         { id: 'myacg',    name: '外网 ACG',     icon: '🌸', color: '#ec4899', url: 'https://gametogether1.github.io/myacg/' },
         { id: 'myemu',    name: '复古模拟',     icon: '👾', color: '#6366f1', url: 'https://gametogether1.github.io/myemu/' },
         { id: 'mymod',    name: '游戏 MOD 库',  icon: '🧩', color: '#10b981', url: 'https://gametogether1.github.io/mymod/' },
-        { id: 'gamebox',  name: '一块游戏盒子', icon: '📦', color: '#f59e0b', url: 'https://gitee.com/GameTogether1/game-together-release/releases/download/v2.0.2/GameTogether_v2.0.2.zip', badge: '下载' }
+        { id: 'gamebox',  name: '一块游戏盒子', icon: '📦', color: '#f59e0b', url: 'https://gitee.com/GameTogether1/game-together-release/releases/download/v2.0.3/GameTogether_v2.0.3.zip', badge: '下载' }
     ];
 
     // 注入独立作用域样式，不与任何站点 CSS 冲突
