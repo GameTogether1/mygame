@@ -13,9 +13,9 @@
     const currentSite = currentScript?.getAttribute('data-current-site') || '';
 
     const SITES = [
-        { id: 'home',     name: '官网主页',     icon: '🏠', color: '#06b6d4', url: 'https://gametogether1.github.io/' },
         { id: 'mygame',   name: '单机游戏',     icon: '🎮', color: '#00f3ff', url: 'https://gametogether1.github.io/mygame/' },
         { id: 'myswitch', name: 'Switch 掌机',  icon: '🕹️', color: '#8b5cf6', url: 'https://gametogether1.github.io/myswitch/' },
+        { id: 'myphone',  name: '经典掌机',     icon: '📱', color: '#3b82f6', url: 'https://gametogether1.github.io/myphone/' },
         { id: 'myacg',    name: '外网 ACG',     icon: '🌸', color: '#ec4899', url: 'https://gametogether1.github.io/myacg/' },
         { id: 'myemu',    name: '复古模拟',     icon: '👾', color: '#6366f1', url: 'https://gametogether1.github.io/myemu/' },
         { id: 'mymod',    name: '游戏 MOD 库',  icon: '🧩', color: '#10b981', url: 'https://gametogether1.github.io/mymod/' },
