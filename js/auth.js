@@ -336,36 +336,22 @@ async function handleOrderVerify() {
     ]);
 
     try {
-        // 查重
-        const { data: existingOrder, error: checkError } = await withTimeout(
-            supabaseClient
-                .from('GameTogether')
-                .select('email, order_id')
-                .eq('order_id', orderId)
-                .maybeSingle()
+        // 服务端 RPC 原子校验订单号并开通会员
+        const { data: rpcRes, error: rpcError } = await withTimeout(
+            supabaseClient.rpc('activate_vip_by_order', { p_order_id: orderId })
         );
 
-        if (checkError) throw checkError;
-        if (existingOrder) {
-            showErr('该订单号已被使用');
+        if (rpcError) throw rpcError;
+        if (!rpcRes?.ok) {
+            showErr(rpcRes?.message || '该订单号无效或已被使用');
             submitBtn.disabled = false;
             submitBtn.textContent = '提交验证';
             return;
         }
 
-        // 更新会员状态
         const userId = currentProfile?.id || currentUser.id;
-        const { error: updateError } = await withTimeout(
-            supabaseClient
-                .from('GameTogether')
-                .update({ is_member: true, order_id: orderId })
-                .eq('id', userId)
-        );
-
-        if (updateError) throw updateError;
-
-        if (!currentProfile) currentProfile = { id: userId, email: currentUser.email, is_member: true };
-        else currentProfile.is_member = true;
+        if (!currentProfile) currentProfile = { id: userId, email: currentUser.email, is_member: true, order_id: orderId };
+        else { currentProfile.is_member = true; currentProfile.order_id = orderId; }
         updateAuthNavUI();
         document.getElementById('payment-step-verify').classList.add('hidden');
         document.getElementById('payment-step-success').classList.remove('hidden');
