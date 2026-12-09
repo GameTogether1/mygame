@@ -91,57 +91,27 @@ async function handleDownload(gameId, link, type, btnEl) {
         return;
     }
 
-    // 3. 非会员每日限额检查（单日 1 款游戏，当日已获取的游戏可重复获取）
+    // 3. 非会员每日限额检查（走服务端安全 RPC，单日 1 款游戏，当日已获取的游戏可重复获取）
     if (!supabase) return;
-    const today = new Date().toISOString().slice(0, 10);
 
     try {
-        const { data, error } = await supabase
-            .from('GameTogether')
-            .select('daily_download_count, daily_download_date, daily_download_game_id')
-            .eq('id', profile.id)
-            .single();
+        const { data: rpcRes, error } = await supabase.rpc('check_and_consume_download', {
+            p_game_id: String(gameId)
+        });
 
-        if (error || !data) {
+        if (error || !rpcRes) {
             window.showToast('查询下载额度失败，请稍后重试', 'error');
             return;
         }
 
-        let count = data.daily_download_count || 0;
-        const date = data.daily_download_date;
-        let allowedGameId = data.daily_download_game_id;
-
-        if (date !== today) {
-            count = 0;
-            allowedGameId = null;
-            await supabase
-                .from('GameTogether')
-                .update({
-                    daily_download_count: 0,
-                    daily_download_date: today,
-                    daily_download_game_id: null
-                })
-                .eq('id', profile.id);
-        }
-
-        if (allowedGameId && allowedGameId === gameId) {
-            await deliverLink(cleanLink, type, btnEl);
+        if (!rpcRes.allowed) {
+            if (rpcRes.reason === 'limit_reached') {
+                window.AuthState.openLimitModal();
+            } else {
+                window.showToast(rpcRes.message || '下载校验失败，请稍后重试', 'error');
+            }
             return;
         }
-
-        if (count >= 1) {
-            window.AuthState.openLimitModal();
-            return;
-        }
-
-        await supabase
-            .from('GameTogether')
-            .update({
-                daily_download_count: count + 1,
-                daily_download_date: today,
-                daily_download_game_id: gameId
-            })
-            .eq('id', profile.id);
 
         await deliverLink(cleanLink, type, btnEl);
     } catch (err) {
