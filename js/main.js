@@ -35,6 +35,25 @@ function escapeHtml(str) {
     }[m]));
 }
 
+// ========== 通用弹窗开关辅助（兼容搜索弹窗与夸克二维码弹窗） ==========
+if (typeof window.openModalById !== 'function') {
+    window.openModalById = function (id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    };
+}
+if (typeof window.closeModalById !== 'function') {
+    window.closeModalById = function (id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('hidden');
+        const anyOpen = document.querySelector('#search-modal:not(.hidden), #quark-qrcode-modal:not(.hidden), .gt-overlay:not(.gt-auth-hidden):not(.hidden)');
+        if (!anyOpen) document.body.style.overflow = '';
+    };
+}
+
 // ========== 夸克二维码弹窗 ==========
 function openQuarkQrModal(link) {
     const canvas = document.getElementById('quark-qrcode-canvas');
