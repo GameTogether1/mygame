@@ -1406,6 +1406,9 @@
 
   // 兼容 mygame-static
   window.AuthState = {
+    get supabase() {
+      return supabaseClient;
+    },
     getUser: () => currentUser,
     getProfile: () => currentUserProfile,
     getSupabase: () => supabaseClient,
