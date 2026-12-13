@@ -94,7 +94,7 @@ async function handleDownload(gameId, link, type, btnEl) {
 
     const user = window.AuthState.getUser();
     const profile = window.AuthState.getProfile();
-    const supabase = window.AuthState.supabase;
+    const supabase = window.AuthState.supabase || window.AuthState.getSupabase?.();
 
     // 1. 未登录 -> 弹出登录框
     if (!user || !profile) {
@@ -111,7 +111,10 @@ async function handleDownload(gameId, link, type, btnEl) {
     }
 
     // 3. 非会员每日限额检查（走服务端安全 RPC，单日 1 款游戏，当日已获取的游戏可重复获取）
-    if (!supabase) return;
+    if (!supabase) {
+        window.showToast('系统初始化中，请刷新页面后重试', 'error');
+        return;
+    }
 
     try {
         const { data: rpcRes, error } = await supabase.rpc('check_and_consume_download', {
