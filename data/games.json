@@ -1,17 +1,16 @@
 {
-  "weeklyUpdateDate": "2026-12-06",
+  "weeklyUpdateDate": "2026-12-18",
   "weeklyUpdates": [
-    "CLEARTHESNOW",
-    "GOINGMYWAY",
-    "HELASSQL",
-    "HPZJCZBWZ",
-    "MFQJRFDDRW",
-    "SCRAPSCRAP",
-    "SLTTJMNQ",
-    "XZMDH",
-    "YHKPTDDYTJD",
-    "ZC40KZZLM4",
-    "JXJSDPX3"
+    "KORRIDOR",
+    "DYZBJ",
+    "MSSQ",
+    "SB",
+    "JMTY",
+    "LMZX",
+    "JJDJR3",
+    "YSDBTB",
+    "JGNSDJG",
+    "MTWY"
   ],
   "emulators": [
     {
@@ -1859,6 +1858,17 @@
         "category": "体育",
         "size": "14GB",
         "rating": 5.1
+      },
+      {
+        "id": "DYZBJ",
+        "name": "地渊珠宝匠",
+        "image": "https://pic1.imgdb.cn/i/035GMmbn1813z2N1PvkQ74.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VXD-VcHOVSLDbJ6uClBzMA1?pwd=v29g#",
+        "quarkLink": "https://pan.quark.cn/s/632eb13bb8bf",
+        "description": "在《地渊珠宝匠》这款经营模拟类游戏中，你将继承一家没落的珠宝店",
+        "category": "角色扮演",
+        "size": "8.19GB",
+        "rating": 8.5
       }
     ],
     "E": [
@@ -4367,6 +4377,39 @@
         "category": "解谜",
         "size": "3.3GB",
         "rating": 9.6
+      },
+      {
+        "id": "JMTY",
+        "name": "浇灭太阳",
+        "image": "https://pic1.imgdb.cn/i/035GMrwCkkc9SYx7kQerfV.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VXopmkToHCRHGBbGdQkDsA1?pwd=6fp4#",
+        "quarkLink": "https://pan.quark.cn/s/43f3bbf5ea8a",
+        "description": "一款合作增量游戏，工作只有一项，而且相当离谱：扑灭一颗恒星。",
+        "category": "模拟",
+        "size": "1.53GB",
+        "rating": 8.5
+      },
+      {
+        "id": "JJDJR3",
+        "name": "进击的巨人3",
+        "image": "https://pic1.imgdb.cn/i/035GMmbuceYuGbSFNGfXDs.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP94-ot1tV0v4u0mhvhO4WHeA1?pwd=xeq6#",
+        "quarkLink": "",
+        "description": "本作是《进击的巨人３》体验版，节选正式版中的部分剧情并重新编排",
+        "category": "冒险",
+        "size": "118.48GB",
+        "rating": 6.9
+      },
+      {
+        "id": "JGNSDJG",
+        "name": "酒鬼女神的酒诡",
+        "image": "https://pic1.imgdb.cn/i/035GMmcHQcrWcDSQrkv87r.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VWIxTK-nAUXZ338TthgP5A1?pwd=rdr7#",
+        "quarkLink": "https://pan.quark.cn/s/a0f3c2f51b25",
+        "description": "与一位爱你爱到想杀了你的恶魔，展开一场俄罗斯轮盘赌形式的豪饮生存战，看谁先撑不住呕心吐魂。",
+        "category": "冒险",
+        "size": "1.47GB",
+        "rating": 9.4
       }
     ],
     "K": [
@@ -4698,6 +4741,17 @@
         "description": "悬疑推理Gal",
         "category": "冒险",
         "size": "暂无大小",
+        "rating": 8.2
+      },
+      {
+        "id": "KORRIDOR",
+        "name": "KORRIDOR",
+        "image": "https://pic1.imgdb.cn/i/035GMmcxXrPckzpDUSX9DH.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VaL_oAFDikCLMefpnyKPkA1?pwd=9rkj#",
+        "quarkLink": "https://pan.quark.cn/s/c903c91a4d2e",
+        "description": "在这款毫不留情的闸门射击中，挡下潮水般的恶魔大军！",
+        "category": "冒险",
+        "size": "621.7MB",
         "rating": 8.2
       }
     ],
@@ -5130,6 +5184,17 @@
         "category": "角色扮演",
         "size": "暂无大小",
         "rating": 9.7
+      },
+      {
+        "id": "LMZX",
+        "name": "罗马之血",
+        "image": "https://pic1.imgdb.cn/i/035GMmbwlSNdDilnts3WB4.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VYaH-ZGRQEDwg-qHzzzMtA1?pwd=abkt#",
+        "quarkLink": "https://pan.quark.cn/s/910406d6c377",
+        "description": "率领罗马军团，杀穿汹涌的敌军狂潮。",
+        "category": "策略",
+        "size": "733.5MB",
+        "rating": 7.8
       }
     ],
     "M": [
@@ -5748,6 +5813,28 @@
         "category": "角色扮演",
         "size": "暂无大小",
         "rating": 7.6
+      },
+      {
+        "id": "MSSQ",
+        "name": "末世神枪",
+        "image": "https://pic1.imgdb.cn/i/035GMmcYacFVdwZMZzQgFs.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VZ3z7GhzDbiqgEIEKZVNAA1?pwd=qi24#",
+        "quarkLink": "https://pan.quark.cn/s/069052fb37d3",
+        "description": "这款类魂FPS游戏，带你步入传奇美术总监维克多·安东诺夫塑造的末日西部：这片血染…",
+        "category": "角色扮演",
+        "size": "42.44GB",
+        "rating": 7.3
+      },
+      {
+        "id": "MTWY",
+        "name": "麦田瘟疫",
+        "image": "https://pic1.imgdb.cn/i/035GMmcsfYqVgRQP8Mfaai.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VZRi0GhzDbiqgEIEKZvzcA1?pwd=tbjb#",
+        "quarkLink": "https://pan.quark.cn/s/7e2aabbfe3c1",
+        "description": "在这款反向种田增量游戏中，吸干你周围一切的生命。感染所有生长之物，升级你的瘟疫，让世界枯萎，直到再无活物。",
+        "category": "模拟",
+        "size": "387.7MB",
+        "rating": 7.9
       }
     ],
     "N": [
@@ -8587,6 +8674,17 @@
         "category": "解谜",
         "size": "暂无大小",
         "rating": 8.6
+      },
+      {
+        "id": "SB",
+        "name": "沙堡",
+        "image": "https://pic1.imgdb.cn/i/035GMmcYUb736jpbFyFQCT.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP92EniTfFVhzah3X0s3T2PmA1?pwd=kfub#",
+        "quarkLink": "",
+        "description": "沐浴在热带海岸的微温阳光下，静下心来筑起宏伟的沙堡。",
+        "category": "模拟",
+        "size": "1.6GB",
+        "rating": 9.5
       }
     ],
     "T": [
@@ -11391,6 +11489,17 @@
         "category": "射击",
         "size": "163.3GB",
         "rating": 7.6
+      },
+      {
+        "id": "YSDBTB",
+        "name": "遗失的比特币",
+        "image": "https://pic1.imgdb.cn/i/035GMmcbhwJ9JPR3FhTTJS.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP8VZpvg-j8dT8Y9Pbvo2OF8A1?pwd=tt96#",
+        "quarkLink": "https://pan.quark.cn/s/d2fcc7f2b001",
+        "description": "一款以巨型废品场为舞台的挖掘与自动化游戏。",
+        "category": "模拟",
+        "size": "711MB",
+        "rating": 8.3
       }
     ],
     "Z": [
