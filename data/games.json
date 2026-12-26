@@ -1,16 +1,10 @@
 {
-  "weeklyUpdateDate": "2026-12-18",
+  "weeklyUpdateDate": "2026-12-26",
   "weeklyUpdates": [
-    "KORRIDOR",
-    "DYZBJ",
-    "MSSQ",
-    "SB",
-    "JMTY",
-    "LMZX",
-    "JJDJR3",
-    "YSDBTB",
-    "JGNSDJG",
-    "MTWY"
+    "GALAXYUNWRITTEN",
+    "MWAYZZ",
+    "QCHX",
+    "BWJS"
   ],
   "emulators": [
     {
@@ -776,6 +770,17 @@
         "category": "角色扮演",
         "size": "856.8MB",
         "rating": 6.6
+      },
+      {
+        "id": "BWJS",
+        "name": "百万僵尸",
+        "image": "https://pic1.imgdb.cn/i/035LMDRJkxcW7jyQVm0HM3.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP9lwSJSFBRHtgHjrcBxgLstA1?pwd=syr7#",
+        "quarkLink": "",
+        "description": "一整颗星球，1,000,000 只僵尸，开局只有一根木棍。",
+        "category": "模拟",
+        "size": "433MB",
+        "rating": 7.9
       }
     ],
     "C": [
@@ -2887,6 +2892,17 @@
         "category": "恐怖",
         "size": "23.9GB",
         "rating": 7.2
+      },
+      {
+        "id": "GALAXYUNWRITTEN",
+        "name": "Galaxy Unwritten",
+        "image": "https://pic1.imgdb.cn/i/035LMDS8RhbcpzRqAP61uG.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP9ly1S-3VJ7NQK4aSjhHNRaA1?pwd=7ric#",
+        "quarkLink": "",
+        "description": "在这款单人太空沙盒游戏中驾驶自己的飞船。",
+        "category": "策略",
+        "size": "59.74GB",
+        "rating": 7.3
       }
     ],
     "H": [
@@ -5835,6 +5851,17 @@
         "category": "模拟",
         "size": "387.7MB",
         "rating": 7.9
+      },
+      {
+        "id": "MWAYZZ",
+        "name": "漫威暗夜之子",
+        "image": "https://pic1.imgdb.cn/i/035LMDRtv2iXUNs2qLWnwM.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP9m-5Q6exwjUZUwcyGyWnrrA1?pwd=9nra#",
+        "quarkLink": "",
+        "description": "像超级英雄一样战斗和思考，对抗漫威宇宙的黑暗角落。",
+        "category": "角色扮演",
+        "size": "44GB",
+        "rating": 8.3
       }
     ],
     "N": [
@@ -6921,6 +6948,17 @@
         "category": "策略",
         "size": "暂无大小",
         "rating": 9.4
+      },
+      {
+        "id": "QCHX",
+        "name": "球场焕新",
+        "image": "https://pic1.imgdb.cn/i/035LMDRwqXqUtag1qqt6ZA.jpg",
+        "thunderLink": "https://pan.xunlei.com/s/VP9lyUBYxcbW-Bx0u-u-ryxPA1?pwd=9zq7#",
+        "quarkLink": "",
+        "description": "一款增量修复游戏，让巨大的体育场重现昔日荣光。",
+        "category": "模拟",
+        "size": "302.8MB",
+        "rating": 7.6
       }
     ],
     "R": [
