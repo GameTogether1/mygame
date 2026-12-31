@@ -823,13 +823,21 @@
     document.body.style.overflow = 'hidden';
   }
 
+  function hasOtherVisibleModal() {
+    const gtOpen = Array.from(document.querySelectorAll('.gt-overlay')).some(
+      (el) => !el.classList.contains('gt-auth-hidden') && !el.classList.contains('hidden')
+    );
+    if (gtOpen) return true;
+    return Array.from(document.querySelectorAll('.modal-backdrop')).some(
+      (el) => !el.classList.contains('hidden') && !el.closest('.hidden') && el.offsetParent !== null
+    );
+  }
+
   function closeOverlay(id) {
     const el = document.getElementById(id);
     if (!el) return;
     hideEl(el);
-    const anyGtOpen = document.querySelector('.gt-overlay:not(.gt-auth-hidden):not(.hidden)');
-    const anyModalOpen = document.querySelector('.modal-backdrop:not(.hidden)');
-    if (!anyGtOpen && !anyModalOpen) {
+    if (!hasOtherVisibleModal()) {
       document.body.style.overflow = '';
     }
   }
